@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WorkWave - Find Your Dream Job</title>
+<style>
+  /* Reset and base styles */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin:0; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #222;
+    background: #f9fafb;
+    line-height: 1.6;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+  }
+  /* Container */
+  .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  /* Header */
+  header {
+    background: #0055ff;
+    padding: 15px 0;
+    color: white;
+  }
+  header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: white;
+  }
+  nav {
+    flex-grow: 1;
+    text-align: center;
+  }
+  nav ul {
+    list-style: none;
+    margin: 0; 
+    padding: 0;
+    display: inline-flex;
+    gap: 30px;
+  }
+  nav ul li a {
+    font-weight: 600;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+  }
+  nav ul li a:hover,
+  nav ul li a:focus {
+    background: #003bbd;
+  }
+  .auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn-login {
+    background: transparent;
+    color: white;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 4px;
+    border: 1.5px solid white;
+    transition: background-color 0.3s ease;
+  }
+  .btn-login:hover {
+    background: white;
+    color: #0055ff;
+  }
+  .btn-register {
+    background: #ff5722;
+    color: white;
+    padding: 9px 20px;
+    font-weight: 700;
+    border-radius: 4px;
+    box-shadow: 0 3px 6px rgba(255,87,34,0.4);
+    transition: background-color 0.3s ease;
+  }
+  .btn-register:hover {
+    background: #e64a19;
+  }
+  /* --- Hero Section --- */
+  .hero {
+    background: #e6f0ff;
+    padding: 60px 0 50px 0;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .hero p {
+    margin-bottom: 25px;
+    color: #555;
+    font-size: 1.1rem;
+  }
+  .search-bar {
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .search-bar input,
+  .search-bar select {
+    padding: 12px 15px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1.5px solid #ccc;
+    flex: 1 1 200px;
+    min-width: 150px;
+  }
+  .search-bar input::placeholder {
+    color: #999;
+  }
+  .search-bar button {
+    background: #0055ff;
+    color: white;
+    font-weight: 700;
+    padding: 13px 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,85,255,0.3);
+    transition: background-color 0.3s ease;
+  }
+  .search-bar button:hover {
+    background: #003bbd;
+  }
+  .hero-illustration {
+    max-width: 400px;
+    margin: 0 auto;
+    margin-top: 30px;
+  }
+  /* Category Filters */
+  .categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+    padding: 25px 0 45px 0;
+  }
+  .category-item {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 40px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .category-item:hover {
+    background: #dfe9ff;
+  }
+  .category-icon {
+    background: #0055ff;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+  /* Section titles */
+  .section-title {
+    text-align: center;
+    font-size: 1.9rem;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #003bbd;
+  }
+  /* Top Companies Hiring */
+  .top-companies {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+    gap: 20px;
+    padding-bottom: 50px;
+  }
+  .company-card {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.9rem;
+  }
+  .company-card img {
+    max-height: 40px;
+    margin-bottom: 8px;
+  }
+  /* Featured Companies Carousel */
+  .featured-section {
+    position: relative;
+    padding-bottom: 50px;
+  }
+  .featured-carousel {
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    display: flex;
+    gap: 22px;
+  }
+  .featured-company {
+    min-width: 260px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    padding: 18px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .featured-company-logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+  }
+  .featured-company-logo img {
+    max-height: 50px;
+  }
+  .featured-company-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .featured-company-info {
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 16px;
+    color: #555;
+  }
+  .btn-view-jobs {
+    padding: 9px 15px;
+    border-radius: 6px;
+    background: #0055ff;
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.3s ease;
+  }
+  .btn-view-jobs:hover {
+    background: #003bbd;
+  }
+  .btn-view-more {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #0055ff;
+    text-decoration: underline;
+  }
+  .btn-view-more:hover {
+    color: #003bbd;
+  }
+  /* Specialized Categories */
+  .specialized-categories {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 25px 0 45px 0;
+  }
+  .special-category-card {
+    min-width: 260px;
+    background: #fffbf7;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgb(255 165 0 / 0.1);
+    padding: 20px;
+    user-select: none;
+  }
+  .special-category-illustration {
+    height: 90px;
+    background: #ffd699;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  .special-category-text {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #bb7300;
+    line-height: 1.3;
+  }
+  /* Recruiter Promotion Banner */
+  .recruiter-banner {
+    background: linear-gradient(90deg, #ff5722, #ff884d);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.4rem;
+    border-radius: 8px;
+    margin-bottom: 40px;
+    box-shadow: 0 6px 12px rgba(255,87,34,0.4);
+  }
+  /* Job Roles Explorer */
+  .job-roles-explorer {
+    padding-bottom: 40px;
+  }
+  .job-roles-cards {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding-bottom: 15px;
+  }
+  .job-role-card {
+    min-width: 160px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    padding: 15px 12px;
+    text-align: center;
+    user-select: none;
+  }
+  .job-role-icon {
+    height: 40px;
+    width: 40px;
+    background: #0055ff;
+    color: white;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+  .job-role-name {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  /* Sponsored Companies */
+  .sponsored-companies {
+    padding-bottom: 50px;
+  }
+  .sponsored-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 25px;
+  }
+  .sponsored-filter-btn {
+    background: white;
+    border: 1.8px solid #0055ff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: #0055ff;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease;
+  }
+  .sponsored-filter-btn.active,
+  .sponsored-filter-btn:hover {
+    background: #0055ff;
+    color: white;
+  }
+  .sponsored-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+    gap: 25px;
+    justify-items: center;
+  }
+  .sponsored-company-card {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    padding: 20px;
+    width: 100%;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    user-select: none;
+  }
+  .sponsored-company-logo {
+    max-height: 40px;
+    margin-bottom: 10px;
+    filter: grayscale(40%);
+    transition: filter 0.3s ease;
+  }
+  .sponsored-company-card:hover .sponsored-company-logo {
+    filter: none;
+  }
+  /* Upcoming events and challenges */
+  .upcoming-section {
+    padding-bottom: 50px;
+  }
+  .upcoming-cards {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+  }
+  .event-card {
+    background: white;
+    min-width: 280px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    border-radius: 18px;
+    padding: 25px 20px 20px 20px;
+    user-select: none;
+    flex-shrink: 0;
+  }
+  .event-header {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    color: #0055ff;
+  }
+  .event-details {
+    font-size: 0.9rem;
+    color: #444;
+    margin-bottom: 15px;
+  }
+  .event-footer {
+    font-weight: 600;
+    color: #ff5722;
+  }
+  /* Interview Questions */
+  .interview-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+    gap: 30px;
+    margin-bottom: 45px;
+  }
+  .interview-col {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    user-select: none;
+  }
+  .interview-col h3 {
+    margin-bottom: 18px;
+    font-weight: 700;
+    color: #003bbd;
+  }
+  .interview-item {
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: #0055ff;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  .interview-item:hover {
+    color: #ff5722;
+  }
+  .interview-learn-more {
+    text-align: center;
+    margin-top: 12px;
+    color: #0055ff;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  .interview-learn-more:hover {
+    color: #ff5722;
+  }
+  /* Premium Services Banner */
+  .premium-banner {
+    background: linear-gradient(90deg, #68228b, #9e4bce);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 45px;
+    font-weight: 700;
+  }
+  .premium-banner button {
+    background: #ffca28;
+    color: #68228b;
+    margin-left: 15px;
+    padding: 10px 24px;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+  }
+  .premium-banner button:hover {
+    background: #f9a825;
+  }
+  /* Video Profile Section */
+  .video-profile {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 40px;
+    align-items: center;
+    padding-bottom: 60px;
+  }
+  .video-text {
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: #003bbd;
+  }
+  .video-illustrations {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .video-item {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    padding: 18px;
+    width: 140px;
+    text-align: center;
+    user-select: none;
+  }
+  .video-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #0055ff;
+  }
+  .video-caption {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  /* Footer */
+  footer {
+    background: #111;
+    color: #bbb;
+    padding: 40px 20px 25px 20px;
+  }
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+    justify-content: space-between;
+  }
+  .footer-col {
+    min-width: 160px;
+  }
+  .footer-col h4 {
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: white;
+  }
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .footer-col ul li {
+    margin-bottom: 10px;
+  }
+  .footer-col ul li a {
+    color: #bbb;
+    font-size: 0.95rem;
+  }
+  .footer-col ul li a:hover {
+    color: white;
+  }
+  .social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+  }
+  .social-icons a {
+    color: #bbb;
+    font-size: 1.3rem;
+  }
+  .social-icons a:hover {
+    color: white;
+  }
+  .app-badges {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+  }
+  .app-badges img {
+    height: 40px;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav ul {
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .hero h1 {
+      font-size: 2rem;
+    }
+    .hero p {
+      font-size: 1rem;
+    }
+    .container {
+      width: 95%;
+    }
+    .featured-carousel, 
+    .specialized-categories,
+    .job-roles-cards,
+    .upcoming-cards {
+      scrollbar-width: thin;
+      scrollbar-color: #0055ff #eaeaea;
+    }
+    /* Webkit scrollbar */
+    .featured-carousel::-webkit-scrollbar, 
+    .specialized-categories::-webkit-scrollbar,
+    .job-roles-cards::-webkit-scrollbar,
+    .upcoming-cards::-webkit-scrollbar {
+      height: 5px;
+    }
+    .featured-carousel::-webkit-scrollbar-thumb, 
+    .specialized-categories::-webkit-scrollbar-thumb,
+    .job-roles-cards::-webkit-scrollbar-thumb,
+    .upcoming-cards::-webkit-scrollbar-thumb {
+      background-color: #0055ff;
+      border-radius: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. Header -->
+<header>
+  <div class="container">
+    <div class="logo">WorkWave</div>
+    <nav>
+      <ul>
+        <li><a href="#">Jobs</a></li>
+        <li><a href="#">Companies</a></li>
+        <li><a href="#">Services</a></li>
+      </ul>
+    </nav>
+    <div class="auth-buttons">
+      <button class="btn-login">Login</button>
+      <button class="btn-register">Register</button>
+    </div>
+  </div>
+</header>
+
+<!-- 2. Hero Section -->
+<section class="hero">
+  <div class="container">
+    <h1>Find your dream job now</h1>
+    <p>Over 6 lakh+ jobs for you to explore</p>
+    <form class="search-bar" onsubmit="return false;">
+      <input type="text" placeholder="Enter skills / designations / companies" aria-label="Job search keywords" />
+      <select aria-label="Experience level">
+        <option value="">Select experience</option>
+        <option value="fresher">Fresher</option>
+        <option value="1-3">1-3 years</option>
+        <option value="3-5">3-5 years</option>
+        <option value="5+">5+ years</option>
+      </select>
+      <input type="text" placeholder="Enter location" aria-label="Job location" />
+      <button type="submit">Search</button>
+    </form>
+    <div class="hero-illustration" role="img" aria-label="Professional job seekers searching illustration">
+      <!-- Placeholder illustration -->
+      <img src="https://i.ibb.co/b5N21mjL/e6d50516-1424-4044-bfe0-16255cb26f63.jpg" alt="Job search illustration" style="max-width: 800px; opacity: 0.8;"  />
+    </div>
+  </div>
+</section>
+
+<!-- 3. Category Filters -->
+<section class="container categories" aria-label="Job category filters">
+  <div class="category-item" tabindex="0">
+    <div class="category-icon">IT</div>Information Technology
+  </div>
+  <div class="category-item" tabindex="0">
+    <div class="category-icon">MK</div>Marketing
+  </div>
+  <div class="category-item" tabindex="0">
+    <div class="category-icon">DS</div>Data Science
+  </div>
+  <div class="category-item" tabindex="0">
+    <div class="category-icon">FR</div>Fresher Jobs
+  </div>
+  <div class="category-item" tabindex="0">
+    <div class="category-icon">RM</div>Remote Jobs
+  </div>
+  <div class="category-item" tabindex="0">
+    <div class="category-icon">HR</div>Human Resources
+  </div>
+  <div class="category-item" tabindex="0">
+    <div class="category-icon">FN</div>Finance
+  </div>
+</section>
+
+<!-- 4. Top Companies Hiring -->
+<section class="container">
+  <h2 class="section-title">Top companies hiring now</h2>
+  <div class="top-companies" aria-label="Top hiring companies">
+    <div class="company-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM logo" />
+      IBM
+    </div>
+    <div class="company-card">
+      <img src="https://i.ibb.co/G4KTP28Q/amazon-logo-on-transparent-background-free-vector.jpg" alt="Amazon logo" />
+      Amazon
+    </div>
+    <div class="company-card">
+      <img src="https://1000logos.net/wp-content/uploads/2021/05/Google-logo.png" alt="Google logo" />
+      Google
+    </div>
+    <div class="company-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft logo" />
+      Microsoft
+    </div>
+    <div class="company-card">
+      <img src="https://i.ibb.co/bMqKkz8Y/linkedin-logo-icon-1273375-1174.jpg" alt="LinkedIn logo" />
+      LinkedIn
+    </div>
+  </div>
+</section>
+
+<!-- 5. Featured Companies -->
+<section class="container featured-section" aria-label="Featured companies actively hiring">
+  <h2 class="section-title">Featured companies actively hiring</h2>
+  <div class="featured-carousel" id="featured-carousel" tabindex="0" aria-roledescription="carousel" aria-label="Featured Companies Carousel">
+    <article class="featured-company" role="group" aria-label="Intellect Design Arena">
+      <div class="featured-company-logo">
+       <img src="https://i.ibb.co/XZp9F0cq/Intellect-Design-Arena-Ltd.png" alt="Intellect Design Arena logo" />
+      </div>
+      <div class="featured-company-title">Intellect Design Arena</div>
+      <div class="featured-company-info">India’s largest fintech innovation company</div>
+      <a href="#" class="btn-view-jobs" aria-label="View jobs at Intellect Design Arena">View jobs</a>
+    </article>
+    <article class="featured-company" role="group" aria-label="Bp">
+      <div class="featured-company-logo">
+        <img src="https://i.ibb.co/Q3D70wW9/images.png"  alt="BP logo" />
+      </div>
+      <div class="featured-company-title">BP</div>
+      <div class="featured-company-info">Energy and oil sector jobs</div>
+      <a href="#" class="btn-view-jobs" aria-label="View jobs at BP">View jobs</a>
+    </article>
+    <article class="featured-company" role="group" aria-label="Cardinal Health">
+      <div class="featured-company-logo">
+        <img src="https://i.ibb.co/tT1dYQhW/Cardinal-Health-Logo-svg.png" alt="Cardinal Health logo" />
+      </div>
+      <div class="featured-company-title">Cardinal Health</div>
+      <div class="featured-company-info">Healthcare and medical jobs worldwide</div>
+      <a href="#" class="btn-view-jobs" aria-label="View jobs at Cardinal Health">View jobs</a>
+    </article>
+    <article class="featured-company" role="group" aria-label="Pearson">
+      <div class="featured-company-logo">
+        <img src="https://i.ibb.co/dwNwrh80/550362748-85db648b49194710498409c3ea2d83aef1adff6498cbf6ccc8b22f78d394171a-d.webp" alt="Pearson logo" />
+      </div>
+      <div class="featured-company-title">Pearson</div>
+      <div class="featured-company-info">Education & e-learning roles</div>
+      <a href="#" class="btn-view-jobs" aria-label="View jobs at Pearson">View jobs</a>
+    </article>
+  </div>
+  <div class="btn-view-more" tabindex="0">View all companies</div>
+</section>
+
+<!-- 6. Specialized Categories -->
+<section class="container">
+  <div class="specialized-categories" role="list" aria-label="Specialized categories">
+    <div class="special-category-card" role="listitem" tabindex="0" aria-label="Inclusive Hiring Practices">
+      <div class="special-category-illustration" aria-hidden="true" style="background-image: url('https://cdn-icons-png.flaticon.com/512/2913/2913460.png'); background-repeat:no-repeat; background-position:center; background-size:contain;"></div>
+      <div class="special-category-text">Inclusive Hiring<br />Practices Across All Roles</div>
+    </div>
+    <div class="special-category-card" role="listitem" tabindex="0" aria-label="Diversity Awareness and Allyship Programs">
+      <div class="special-category-illustration" aria-hidden="true" style="background-image: url('https://cdn-icons-png.flaticon.com/512/3686/3686632.png');background-repeat:no-repeat; background-position:center;background-size:contain;"></div>
+      <div class="special-category-text">Diversity Awareness &<br />Allyship Programs</div>
+    </div>
+    <div class="special-category-card" role="listitem" tabindex="0" aria-label="Leadership Encouragement Program">
+      <div class="special-category-illustration" aria-hidden="true" style="background-image: url('https://cdn-icons-png.flaticon.com/512/3135/3135715.png');background-repeat:no-repeat; background-position:center;background-size:contain;"></div>
+      <div class="special-category-text">LeadHerShip Program,<br />Encouraging Leaders</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Recruiter Promotion Banner -->
+<section class="container">
+  <div class="recruiter-banner" role="region" aria-label="Recruiter promotional banner">
+    Recruiters: Post your job and connect with top talent at WorkWave. Grow your team with ease!
+  </div>
+</section>
+
+<!-- 8. Job Roles Explorer -->
+<section class="container job-roles-explorer" aria-label="Popular job roles">
+  <h2 class="section-title">Discover jobs across popular roles</h2>
+  <div class="job-roles-cards" role="list">
+    <div class="job-role-card" role="listitem" tabindex="0" aria-label="Full Stack Developer">
+      <div class="job-role-icon">FS</div>
+      <div class="job-role-name">Full Stack Developer</div>
+    </div>
+    <div class="job-role-card" role="listitem" tabindex="0" aria-label="Mobile / App Developer">
+      <div class="job-role-icon">MD</div>
+      <div class="job-role-name">Mobile / App Developer</div>
+    </div>
+    <div class="job-role-card" role="listitem" tabindex="0" aria-label="Front End Developer">
+      <div class="job-role-icon">FE</div>
+      <div class="job-role-name">Front End Developer</div>
+    </div>
+    <div class="job-role-card" role="listitem" tabindex="0" aria-label="DevOps Engineer">
+      <div class="job-role-icon">DO</div>
+      <div class="job-role-name">DevOps Engineer</div>
+    </div>
+    <div class="job-role-card" role="listitem" tabindex="0" aria-label="Engineering Manager">
+      <div class="job-role-icon">EM</div>
+      <div class="job-role-name">Engineering Manager</div>
+    </div>
+    <div class="job-role-card" role="listitem" tabindex="0" aria-label="Technical Lead">
+      <div class="job-role-icon">TL</div>
+      <div class="job-role-name">Technical Lead</div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Sponsored Companies -->
+<section class="container sponsored-companies" aria-label="Sponsored companies">
+  <h2 class="section-title">Sponsored companies</h2>
+  <div class="sponsored-filters" role="group" aria-label="Filter sponsored companies">
+    <button class="sponsored-filter-btn active" data-filter="all" aria-pressed="true">All</button>
+    <button class="sponsored-filter-btn" data-filter="software" aria-pressed="false">Software</button>
+    <button class="sponsored-filter-btn" data-filter="healthcare" aria-pressed="false">Healthcare</button>
+    <button class="sponsored-filter-btn" data-filter="manufacturing" aria-pressed="false">Manufacturing</button>
+    <button class="sponsored-filter-btn" data-filter="finance" aria-pressed="false">Finance</button>
+  </div>
+  <div class="sponsored-grid" id="sponsored-grid">
+    <div class="sponsored-company-card" data-category="software">
+      <img src="https://i.ibb.co/yn15X5kN/images.png" alt="Logitech logo" class="sponsored-company-logo" />
+      Logitech
+    </div>
+    <div class="sponsored-company-card" data-category="software">
+      <img src="https://commercetools.com/img/containers/assets/partners/partner-logo/partner-cognizant-1680686256.png/27426becfebea58c80583ea3cda463f4/partner-cognizant-1680686256.png?v4" alt="Cognizant logo" class="sponsored-company-logo" />
+      Cognizant
+    </div>
+    <div class="sponsored-company-card" data-category="healthcare">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/00/Allianz-logo.png" alt="Allianz Technology logo" class="sponsored-company-logo" />
+      Allianz Technology
+    </div>
+    <div class="sponsored-company-card" data-category="manufacturing">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs0gnDueQG4WQnDp1bEAXINxdqW2iyc8nhUg&s" alt="Shell Recharge Solutions logo" class="sponsored-company-logo" />
+      Shell Recharge Solutions
+    </div>
+    <div class="sponsored-company-card" data-category="finance">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVWzGxiYGlEM-IzG4PWRrn875F0LOcXLulhQ&s" alt="Flipkart logo" class="sponsored-company-logo" />
+      Flipkart
+    </div>
+    <div class="sponsored-company-card" data-category="software">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJ-lPG75Gx5zDmErjcpdDXIHevh7qYP6SYSA&s" alt="Contilink logo" class="sponsored-company-logo" />
+      Contilink
+    </div>
+    <div class="sponsored-company-card" data-category="software">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTAgwNRrtpMAN97wlfdZ95dD9mfQTDaj_JZA&s" alt="Worldline logo" class="sponsored-company-logo" />
+      Worldline
+    </div>
+    <div class="sponsored-company-card" data-category="healthcare">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3XfekLrDCd5cGYZHG0XelJNQ-hUCq2Jj6Vg&s" alt="Bigbasket logo" class="sponsored-company-logo" />
+      Bigbasket
+    </div>
+  </div>
+  <div class="btn-view-more" tabindex="0">View all companies</div>
+</section>
+
+<!-- 10. Upcoming Events & Challenges -->
+<section class="container upcoming-section" aria-label="Upcoming events and challenges">
+  <h2 class="section-title">Upcoming events and challenges</h2>
+  <div class="upcoming-cards">
+    <article class="event-card" tabindex="0" aria-label="JavaCore Live Challenge on 12th Sep">
+      <div class="event-header">JavaCore Live Challenge</div>
+      <div class="event-details">Community Engagement - Sep 12, 2024 - Online</div>
+      <div class="event-footer">Entry closes by Sep 10</div>
+    </article>
+    <article class="event-card" tabindex="0" aria-label="Voice API Apex Hackathon on 18th Sep">
+      <div class="event-header">Voice API Apex Hackathon</div>
+      <div class="event-details">Technology Marathon - Sep 18, 2024 - Virtual</div>
+      <div class="event-footer">Entry closes by Sep 16</div>
+    </article>
+    <article class="event-card" tabindex="0" aria-label="UI/UX Design Contest on 25th Sep">
+      <div class="event-header">UI/UX Design Contest</div>
+      <div class="event-details">Design Challenge - Sep 25, 2024 - Online</div>
+      <div class="event-footer">Entry closes by Sep 23</div>
+    </article>
+  </div>
+</section>
+
+<!-- 11. Interview Questions -->
+<section class="container interview-section" aria-label="Interview questions by company and role">
+  <div class="interview-col" tabindex="0" aria-label="Interview questions by company">
+    <h3>Interview questions by company</h3>
+    <div class="interview-item">Byjus - 340 Interviews</div>
+    <div class="interview-item">Accenture - 260 Interviews</div>
+    <div class="interview-item">Cognizant - 130 Interviews</div>
+    <div class="interview-item">TCS - 290 Interviews</div>
+    <div class="interview-item">Amazon - 450 Interviews</div>
+    <div class="interview-item">Flipkart - 420 Interviews</div>
+    <div class="interview-learn-more" tabindex="0">View all companies</div>
+  </div>
+  <div class="interview-col" tabindex="0" aria-label="Interview questions by role">
+    <h3>Interview questions by role</h3>
+    <div class="interview-item">Software Engineer - 1214 questions</div>
+    <div class="interview-item">Java Developer - 832 questions</div>
+    <div class="interview-item">Android Developer - 465 questions</div>
+    <div class="interview-item">Data Scientist - 659 questions</div>
+    <div class="interview-item">Sales & Marketing - 239 questions</div>
+    <div class="interview-item">Quality Engineer - 139 questions</div>
+    <div class="interview-learn-more" tabindex="0">View all roles</div>
+  </div>
+</section>
+
+<!-- 12. Premium Services Banner -->
+<section class="container premium-banner" aria-label="Promotional banner for premium job seeker services">
+  Accelerate your job search with premium services: Resume writing, Priority application, Interview prep
+  <button>Learn more</button>
+</section>
+
+<!-- 13. Video Profile Section -->
+<section class="container video-profile" aria-label="Video resume features">
+  <div>
+    <div class="video-text">Stand out among recruiters with a video profile</div>
+    <p>Available for both Android and iOS app</p>
+    <input type="tel" placeholder="Enter mobile number" aria-label="Enter mobile number for video profile" style="padding: 10px; border-radius: 8px; border:1.5px solid #ccc; width: 80%; max-width: 250px; margin-top: 10px;">
+    <button style="margin-top: 15px; padding: 10px 18px; background: #0055ff; color: white; border-radius: 6px; font-weight: 700;">Get link</button>
+  </div>
+  <div class="video-illustrations" aria-hidden="true" tabindex="-1">
+    <div class="video-item">
+      <div class="video-icon">🎥</div>
+      <div class="video-caption">Record Video</div>
+    </div>
+    <div class="video-item">
+      <div class="video-icon">🔳</div>
+      <div class="video-caption">Scan QR Code</div>
+    </div>
+    <div class="video-item">
+      <div class="video-icon">📱</div>
+      <div class="video-caption">App Mockups</div>
+    </div>
+  </div>
+</section>
+
+<!-- 14. Footer -->
+<footer>
+  <div class="footer-container" role="contentinfo">
+    <div class="footer-col" aria-label="About WorkWave">
+      <h4>About WorkWave</h4>
+      <ul>
+        <li><a href="#">Company Info</a></li>
+        <li><a href="#">Career</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col" aria-label="WorkWave Services">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Job Listings</a></li>
+        <li><a href="#">Recruiter Services</a></li>
+        <li><a href="#">Premium Plans</a></li>
+      </ul>
+    </div>
+    <div class="footer-col" aria-label="Policies">
+      <h4>Policies</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Security</a></li>
+      </ul>
+    </div>
+    <div class="footer-col" aria-label="Connect with WorkWave">
+      <h4>Connect with us</h4>
+      <div class="social-icons" role="list">
+        <a href="#" aria-label="Follow on Facebook">🔵</a>
+        <a href="#" aria-label="Follow on Twitter">🐦</a>
+        <a href="#" aria-label="Follow on LinkedIn">🔗</a>
+        <a href="#" aria-label="Follow on Instagram">📸</a>
+      </div>
+      <div class="app-badges" aria-label="App store badges for download">
+        <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play Store badge" /></a>
+        <a href="#"><img src="https://i.ibb.co/Pzv9vLJs/images.jpg" alt="Apple App Store badge" /></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Simple functionality for sponsored companies filter
+
+  const filterButtons = document.querySelectorAll('.sponsored-filter-btn');
+  const companyCards = document.querySelectorAll('.sponsored-company-card');
+
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      // Reset aria-pressed for buttons
+      filterButtons.forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-pressed', 'false');
+      });
+      button.classList.add('active');
+      button.setAttribute('aria-pressed', 'true');
+      const filter = button.getAttribute('data-filter');
+
+      companyCards.forEach(card => {
+        if(filter === "all" || card.getAttribute('data-category') === filter) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Optional: Add keyboard accessibility for carousel if needed
+</script>
+</body>
+</html>
